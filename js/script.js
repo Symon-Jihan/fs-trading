@@ -1,5 +1,5 @@
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://ajyymobgjbsudtcgfpxp.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JPwkc0Rv66L5_X3f6vUFeQ_5YQKV3K0";
 
 const IMAGE_FILES = [
   "Agricultural_field.jpg", "bran.jpeg", "bulk_oil_and_agricultural_processing_yard.jfif",
