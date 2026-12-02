@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | FS Trading</title>
+  <link rel="icon" href="../images/FS_Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body id="admin-page" class="admin-body" data-base="../">
+
+  <!-- LOGIN (shown when logged out) -->
+  <section id="admin-login-section" class="login-wrap">
+    <div class="login-card">
+      <img src="../images/FS_Logo.png" alt="FS Trading logo" class="login-logo">
+      <h1>Admin Login</h1>
+      <form id="admin-login-form">
+        <label for="admin-email">Email</label>
+        <input type="email" id="admin-email" autocomplete="username" required>
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" autocomplete="current-password" required>
+        <button type="submit" id="admin-login-btn" class="btn btn-green btn-block">Log In</button>
+        <p id="login-error" class="form-status error" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN APP (shown only after verified admin login) -->
+  <div id="admin-app" class="admin-layout" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-brand"><img src="../images/FS_Logo.png" alt="FS Trading logo"><span>FS Trading Admin</span></div>
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav-btn active" data-section="dashboard">Dashboard</button>
+        <button type="button" class="admin-nav-btn" data-section="news">News &amp; Announcements</button>
+        <button type="button" class="admin-nav-btn" data-section="inquiries">Inquiries</button>
+        <a href="../index.html" class="admin-nav-link">View Website</a>
+        <button type="button" id="admin-logout-btn" class="admin-nav-btn">Logout</button>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <h1 id="admin-section-title">Dashboard Overview</h1>
+        <span id="admin-user-email" class="admin-user"></span>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="section-dashboard" class="admin-section">
+        <div class="stat-grid">
+          <div class="stat-card"><p>News Posts</p><strong id="stat-news">0</strong></div>
+          <div class="stat-card"><p>Inquiries</p><strong id="stat-inquiries">0</strong></div>
+          <div class="stat-card"><p>Latest News Date</p><strong id="stat-latest">-</strong></div>
+        </div>
+        <div class="panel">
+          <h2>Quick Actions</h2>
+          <div class="quick-actions">
+            <button type="button" id="quick-add-news" class="btn btn-green">Add News</button>
+            <button type="button" id="quick-view-inquiries" class="btn btn-outline">View Inquiries</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEWS MANAGEMENT -->
+      <section id="section-news" class="admin-section" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>News &amp; Announcements</h2>
+            <button type="button" id="add-news-btn" class="btn btn-green btn-sm">+ Add News</button>
+          </div>
+
+          <form id="news-form" class="news-form" hidden>
+            <h3 id="news-form-title">Add News</h3>
+            <input type="hidden" id="news-id">
+            <label for="news-title">Heading / Title *</label>
+            <input type="text" id="news-title" required maxlength="200">
+
+            <label for="news-date">Date</label>
+            <input type="date" id="news-date">
+
+            <label for="news-image-select">Image (from your images folder)</label>
+            <select id="news-image-select"></select>
+
+            <label for="news-image-custom">Or custom image path / URL (optional, overrides the list)</label>
+            <input type="text" id="news-image-custom" placeholder="images/my_photo.jpg or https://...">
+
+            <div class="image-preview"><img id="news-image-preview" src="" alt="Image preview"></div>
+
+            <label for="news-description">Description *</label>
+            <textarea id="news-description" rows="5" required></textarea>
+
+            <div class="form-actions">
+              <button type="submit" id="news-save-btn" class="btn btn-green">Save</button>
+              <button type="button" id="news-cancel-btn" class="btn btn-outline">Cancel</button>
+            </div>
+            <p id="news-form-status" class="form-status" aria-live="polite"></p>
+          </form>
+
+          <p id="admin-news-status" class="status-text">Loading...</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Image</th><th>Title</th><th>Date</th><th>Description</th><th>Actions</th></tr></thead>
+              <tbody id="admin-news-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- INQUIRIES -->
+      <section id="section-inquiries" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Inquiries</h2>
+          <p id="admin-inquiries-status" class="status-text">Loading...</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Contact</th><th>Product / Qty</th><th>Message</th><th></th></tr></thead>
+              <tbody id="admin-inquiries-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/script.js"></script>
+</body>
+</html>

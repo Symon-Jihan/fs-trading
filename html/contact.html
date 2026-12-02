@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | FS Trading</title>
+  <link rel="icon" href="../images/FS_Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body id="page-contact" data-base="../">
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" id="brand-link"><img src="../images/FS_Logo.png"
+          alt="FS Trading logo"><span>FS TRADING</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" id="main-nav">
+        <a href="../index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="news.html">News &amp; Announcements</a>
+        <a href="about_us.html">About Us</a>
+        <a href="contact.html" class="active">Contact Us</a>
+        <a class="btn btn-gold btn-sm" href="contact.html#quotation">Request a Quotation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero hero-contact" id="contact-hero">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT INFO + MESSAGE FORM -->
+    <section class="section" id="contact-section">
+      <div class="container contact-grid">
+        <div class="contact-info" id="contact-info">
+          <h2>Our Contact Information</h2>
+          <ul class="contact-list">
+            <li><span class="feature-icon">&#128222;</span> +880 1711 000000</li>
+            <li><span class="feature-icon">&#128172;</span> +880 1711 000000 (WhatsApp)</li>
+            <li><span class="feature-icon">&#9993;</span> info@fstrading.com</li>
+            <li><span class="feature-icon">&#128205;</span> 123 Business Address, Dhaka, Bangladesh</li>
+          </ul>
+          <div class="map-box">
+            <iframe id="contact-map" title="FS Trading location" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed"></iframe>
+          </div>
+        </div>
+
+        <div class="form-card" id="message-card">
+          <h2>Send a Message</h2>
+          <form id="contact-form" class="inquiry-form" data-kind="contact">
+            <div class="form-grid">
+              <input type="text" name="name" placeholder="Your Name *" required maxlength="200">
+              <input type="email" name="email" placeholder="Your Email *" required maxlength="200">
+            </div>
+            <textarea name="message" rows="5" placeholder="Your Message *" required maxlength="3000"></textarea>
+            <button type="submit" class="btn btn-gold">Send Message &rarr;</button>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTATION -->
+    <section class="quote-banner" id="quotation-banner">
+      <div class="container">
+        <h2>Request a Quotation</h2>
+        <p>Get a quote for your requirements.</p>
+      </div>
+    </section>
+
+    <section class="section" id="quotation">
+      <div class="container contact-grid">
+        <div class="contact-info" id="quotation-direct">
+          <h2>Contact Us Directly</h2>
+          <ul class="contact-list">
+            <li><span class="feature-icon">&#128172;</span>
+              <div><strong>WhatsApp</strong><br>+880 1711 000000</div>
+            </li>
+            <li><span class="feature-icon">&#128222;</span>
+              <div><strong>Call Us</strong><br>+880 1711 000000</div>
+            </li>
+            <li><span class="feature-icon">&#9993;</span>
+              <div><strong>Email Us</strong><br>info@fstrading.com</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="quotation-card">
+          <h2>Quotation Form</h2>
+          <form id="quotation-form" class="inquiry-form" data-kind="quotation">
+            <div class="form-grid">
+              <input type="text" name="name" placeholder="Your Name *" required maxlength="200">
+              <input type="email" name="email" placeholder="Your Email" maxlength="200">
+              <input type="text" name="company" placeholder="Company Name *" required maxlength="200">
+              <input type="tel" name="phone" placeholder="Phone / WhatsApp *" required maxlength="50">
+              <select name="product" id="quotation-product" required>
+                <option value="">Product Interested *</option>
+                <option>Wheat</option>
+                <option>Oil</option>
+                <option>Sugar</option>
+                <option>Corn</option>
+                <option>Lentil</option>
+                <option>Flour</option>
+                <option>Bran</option>
+                <option>Cars</option>
+                <option>Gold</option>
+                <option>Machinery</option>
+                <option>Other</option>
+              </select>
+              <input type="text" name="quantity" placeholder="Quantity *" required maxlength="50">
+              <select name="unit">
+                <option value="">Select Unit</option>
+                <option>Kg</option>
+                <option>Ton</option>
+                <option>Litre</option>
+                <option>Piece</option>
+              </select>
+            </div>
+            <textarea name="message" rows="4" placeholder="Your Message" maxlength="3000"></textarea>
+            <button type="submit" class="btn btn-green btn-block">Send Request &rarr;</button>
+            <p class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html"><img src="../images/FS_Logo.png" alt="FS Trading logo"><span>FS
+            TRADING</span></a>
+        <p>Building trade. Growing together.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="about_us.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="news.html">News &amp; Announcements</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>+880 1711 000000</li>
+          <li>info@fstrading.com</li>
+          <li>123 Business Address, Dhaka, Bangladesh</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <p>Follow us on</p>
+        <p class="social-links"><a href="#">Facebook</a> &middot; <a href="#">LinkedIn</a> &middot; <a
+            href="https://wa.me/8801711000000" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="footer-year">2026</span> FS Trading. All rights reserved.</div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/8801711000000" target="_blank" rel="noopener"
+    aria-label="Chat on WhatsApp"><img src="../images/whatsapp_logo.jpg" alt="WhatsApp"></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/script.js"></script>
+</body>
+
+</html>

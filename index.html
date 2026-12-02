@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FS Trading | Essential Commodities Across Bangladesh</title>
+  <meta name="description" content="FS Trading - wholesale, retail, import and commodity trading across Bangladesh.">
+  <link rel="icon" href="images/FS_Logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body id="page-home" data-base="">
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" id="brand-link"><img src="images/FS_Logo.png" alt="FS Trading logo"><span>FS
+          TRADING</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="html/products.html">Products</a>
+        <a href="html/news.html">News &amp; Announcements</a>
+        <a href="html/about_us.html">About Us</a>
+        <a href="html/contact.html">Contact Us</a>
+        <a class="btn btn-gold btn-sm" href="html/contact.html#quotation">Request a Quotation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero hero-home" id="home-hero">
+      <div class="container hero-content" style="display: flex; align-items: center; flex-wrap: wrap; gap: 30px;">
+
+        <div style="flex: 1; min-width: 300px;">
+          <p class="eyebrow">Bangladesh-wide trading</p>
+          <h1>Connecting essential commodities with businesses across <span class="gold">Bangladesh.</span></h1>
+          <p class="hero-text">Wholesale, retail, importing and commodity trading with a direct way to discuss your
+            requirements.</p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="html/products.html">Explore Products &rarr;</a>
+            <a class="btn btn-outline-light" href="html/contact.html#quotation">Request a Quotation &rarr;</a>
+          </div>
+        </div>
+
+        <div id="homepageLogo" style="flex: 0 0 40%; text-align: center;">
+          <img src="images/FS_Logo.png" alt="FS Trading Logo" width="450" height="450"
+            style="width: 100%; max-width: 450px; height: auto; object-fit: contain;">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FEATURE STRIP -->
+    <section class="features-strip" id="home-features">
+      <div class="container features-grid">
+        <div class="feature"><span class="feature-icon">&#127806;</span> Wholesale &amp; retail supply</div>
+        <div class="feature"><span class="feature-icon">&#127760;</span> Import and sourcing</div>
+        <div class="feature"><span class="feature-icon">&#128205;</span> Serving customers across Bangladesh</div>
+      </div>
+    </section>
+
+    <!-- WHAT WE TRADE -->
+    <section class="section" id="home-trade">
+      <div class="container">
+        <h2 class="section-title">What we trade</h2>
+        <div class="card-grid">
+          <article class="card">
+            <img src="images/wheat_grains_as_product.jpg" alt="Grains and cereals">
+            <div class="card-body">
+              <h3>Grains &amp; cereals</h3>
+              <p>Wheat, corn and more.</p><a href="html/products.html">View products &rarr;</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="images/cooking_oil_bottles.jfif" alt="Edible staples">
+            <div class="card-body">
+              <h3>Edible staples</h3>
+              <p>Oil, sugar, lentil.</p><a href="html/products.html">View products &rarr;</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="images/Flour.jpeg" alt="Milling products">
+            <div class="card-body">
+              <h3>Milling products</h3>
+              <p>Flour, bran and more.</p><a href="html/products.html">View products &rarr;</a>
+            </div>
+          </article>
+          <article class="card">
+            <img src="images/Excavator_and_truck.jpg" alt="Other trading">
+            <div class="card-body">
+              <h3>Other trading</h3>
+              <p>Machinery, cars, gold.</p><a href="html/products.html">View products &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTNER SPLIT -->
+    <section class="split" id="home-partner">
+      <div class="split-image"><img src="images/bulk_oil_and_agricultural_processing_yard.jfif"
+          alt="Bulk agricultural processing yard"></div>
+      <div class="split-text">
+        <h2>A trading partner built around your needs</h2>
+        <p>FS Trading serves individual customers, retailers, wholesale buyers, manufacturers and organisations across
+          Bangladesh.</p>
+        <a class="btn btn-green btn-sm" href="html/about_us.html">About Us &rarr;</a>
+      </div>
+    </section>
+
+    <!-- NEWS PREVIEW (loaded from Supabase) -->
+    <section class="section" id="home-news">
+      <div class="container narrow">
+        <h2 class="section-title">News and Announcements</h2>
+        <p id="home-news-status" class="status-text">Loading news...</p>
+        <div id="home-news-list" class="home-news-list"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" id="home-cta">
+      <div class="container cta-inner">
+        <div>
+          <h3>Need a quotation for your next purchase?</h3>
+          <p>Get in touch with us for bulk orders and business enquiries.</p>
+        </div>
+        <a class="btn btn-gold" href="html/contact.html#quotation">Request a Quotation &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><img src="images/FS_Logo.png" alt="FS Trading logo"><span>FS
+            TRADING</span></a>
+        <p>Building trade. Growing together.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="html/about_us.html">About Us</a></li>
+          <li><a href="html/products.html">Products</a></li>
+          <li><a href="html/news.html">News &amp; Announcements</a></li>
+          <li><a href="html/contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>+880 1711 000000</li>
+          <li>info@fstrading.com</li>
+          <li>123 Business Address, Dhaka, Bangladesh</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay Connected</h4>
+        <p>Follow us on</p>
+        <p class="social-links"><a href="#">Facebook</a> &middot; <a href="#">LinkedIn</a> &middot; <a
+            href="https://wa.me/8801711000000" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="footer-year">2026</span> FS Trading. All rights reserved.</div>
+  </footer>
+
+  <a class="whatsapp-float" id="whatsapp-float" href="https://wa.me/8801711000000" target="_blank" rel="noopener"
+    aria-label="Chat on WhatsApp"><img src="images/whatsapp_logo.jpg" alt="WhatsApp"></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
