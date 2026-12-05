@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +9,12 @@
   <link rel="icon" href="../images/FS_Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body id="admin-page" class="admin-body" data-base="../">
 
   <!-- LOGIN (shown when logged out) -->
@@ -32,11 +36,13 @@
   <!-- ADMIN APP (shown only after verified admin login) -->
   <div id="admin-app" class="admin-layout" hidden>
     <aside class="admin-sidebar" id="admin-sidebar">
-      <div class="admin-brand"><img src="../images/FS_Logo.png" alt="FS Trading logo"><span>FS Trading Admin</span></div>
+      <div class="admin-brand"><img src="../images/FS_Logo.png" alt="FS Trading logo"><span>FS Trading Admin</span>
+      </div>
       <nav class="admin-nav">
         <button type="button" class="admin-nav-btn active" data-section="dashboard">Dashboard</button>
         <button type="button" class="admin-nav-btn" data-section="news">News &amp; Announcements</button>
         <button type="button" class="admin-nav-btn" data-section="inquiries">Inquiries</button>
+        <button type="button" class="admin-nav-btn" id="sales-nav-btn">Total Sales</button>
         <a href="../index.html" class="admin-nav-link">View Website</a>
         <button type="button" id="admin-logout-btn" class="admin-nav-btn">Logout</button>
       </nav>
@@ -51,9 +57,15 @@
       <!-- DASHBOARD -->
       <section id="section-dashboard" class="admin-section">
         <div class="stat-grid">
-          <div class="stat-card"><p>News Posts</p><strong id="stat-news">0</strong></div>
-          <div class="stat-card"><p>Inquiries</p><strong id="stat-inquiries">0</strong></div>
-          <div class="stat-card"><p>Latest News Date</p><strong id="stat-latest">-</strong></div>
+          <div class="stat-card">
+            <p>News Posts</p><strong id="stat-news">0</strong>
+          </div>
+          <div class="stat-card">
+            <p>Inquiries</p><strong id="stat-inquiries">0</strong>
+          </div>
+          <div class="stat-card">
+            <p>Latest News Date</p><strong id="stat-latest">-</strong>
+          </div>
         </div>
         <div class="panel">
           <h2>Quick Actions</h2>
@@ -102,7 +114,15 @@
           <p id="admin-news-status" class="status-text">Loading...</p>
           <div class="table-wrap">
             <table class="admin-table">
-              <thead><tr><th>Image</th><th>Title</th><th>Date</th><th>Description</th><th>Actions</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Title</th>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
               <tbody id="admin-news-body"></tbody>
             </table>
           </div>
@@ -116,10 +136,48 @@
           <p id="admin-inquiries-status" class="status-text">Loading...</p>
           <div class="table-wrap">
             <table class="admin-table">
-              <thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Contact</th><th>Product / Qty</th><th>Message</th><th></th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Name</th>
+                  <th>Contact</th>
+                  <th>Product / Qty</th>
+                  <th>Message</th>
+                  <th></th>
+                </tr>
+              </thead>
               <tbody id="admin-inquiries-body"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+      <!-- TOTAL SALES MANAGEMENT -->
+      <section id="section-sales" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Total Sales Management</h2>
+          <p class="sales-help">Set the quantity for each product. A quantity of 0 hides the product from the homepage
+            chart.
+            If all quantities are 0, the whole chart is hidden.</p>
+          <p id="sales-admin-status" class="status-text">Loading...</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product</th>
+                  <th>Unit</th>
+                  <th>Quantity</th>
+                  <th>On Homepage</th>
+                </tr>
+              </thead>
+              <tbody id="sales-admin-body"></tbody>
+            </table>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="sales-save-btn" class="btn btn-green">Save Changes</button>
+          </div>
+          <p id="sales-save-status" class="form-status" aria-live="polite"></p>
         </div>
       </section>
     </main>
@@ -128,4 +186,5 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/script.js"></script>
 </body>
+
 </html>

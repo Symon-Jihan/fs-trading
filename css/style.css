@@ -1241,3 +1241,179 @@ textarea {
         height: 85px;
     }
 }
+
+/* ===== Total Sales chart (homepage) ===== */
+.sales-section {
+    background: #eaf4e2 url('../images/total_sales_chart_background.png') center / cover no-repeat;
+    padding: 56px 0 120px;
+}
+
+.sales-section .container {
+    width: min(1280px, 94%);
+}
+
+.sales-heading {
+    text-align: center;
+    margin-bottom: 34px;
+}
+
+.sales-leaf-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.sales-line {
+    width: min(160px, 22vw);
+    height: 2px;
+    background: var(--green-700);
+}
+
+.sales-title {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    letter-spacing: .5px;
+    line-height: 1.1;
+}
+
+.sales-title-green {
+    color: var(--green-800);
+}
+
+.sales-title-gold {
+    color: var(--gold);
+}
+
+.sales-subtitle {
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    font-weight: 500;
+    color: var(--green-800);
+    margin-top: 6px;
+}
+
+.sales-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.sales-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 130px;
+    padding: 16px 14px;
+    background: rgba(255, 255, 255, .9);
+    border-radius: 14px;
+    border-bottom: 4px solid var(--green-700);
+    box-shadow: 0 6px 16px rgba(20, 57, 31, .12);
+}
+
+.sales-card-img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.sales-card-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-left: 12px;
+    border-left: 2px solid #d5dfcf;
+}
+
+.sales-card-info h3 {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--green-800);
+}
+
+.sales-count {
+    font-size: clamp(1.3rem, 1.9vw, 2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--green-800);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.sales-unit {
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+@media (max-width: 1100px) {
+    .sales-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sales-section {
+        padding: 40px 0 90px;
+    }
+
+    .sales-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .sales-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 14px 10px;
+    }
+
+    .sales-card-img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .sales-card-info {
+        padding-left: 0;
+        border-left: 0;
+        align-items: center;
+    }
+}
+
+/* ===== Total Sales Management (admin) ===== */
+.sales-qty-input {
+    width: 160px;
+    padding: 8px 10px;
+    border: 1px solid #cfc9b2;
+    border-radius: 4px;
+    font: inherit;
+    font-size: .9rem;
+}
+
+.sales-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: .76rem;
+    font-weight: 600;
+}
+
+.sales-badge.is-visible {
+    background: #e1f1dc;
+    color: #1d6b2f;
+}
+
+.sales-badge.is-off {
+    background: #eee;
+    color: #777;
+}
+
+.sales-help {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
