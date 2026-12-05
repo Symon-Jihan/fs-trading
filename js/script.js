@@ -450,7 +450,7 @@ async function initTotalSales() {
     if (started) return;
     started = true;
     section.querySelectorAll(".sales-card:not([hidden]) .sales-count").forEach((el) => {
-      salesCountUp(el, Number(el.dataset.target), 1800);
+      salesCountUp(el, Number(el.dataset.target), 6000);
     });
   }
   if ("IntersectionObserver" in window) {
