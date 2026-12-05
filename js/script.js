@@ -442,7 +442,7 @@ async function initTotalSales() {
   function startCounting() {
     if (started) return;
     started = true;
-    salesCountUp(el, amount, 2000);
+    salesCountUp(el, amount, 6000);
   }
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
