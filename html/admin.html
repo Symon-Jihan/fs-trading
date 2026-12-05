@@ -156,28 +156,22 @@
       <section id="section-sales" class="admin-section" hidden>
         <div class="panel">
           <h2>Total Sales Management</h2>
-          <p class="sales-help">Set the quantity for each product. A quantity of 0 hides the product from the homepage
-            chart.
-            If all quantities are 0, the whole chart is hidden.</p>
+          <p class="sales-help">Enter the total sales amount in US dollars. It appears on the homepage. If the amount is
+            0,
+            the Total Sales section is hidden from the homepage.</p>
           <p id="sales-admin-status" class="status-text">Loading...</p>
-          <div class="table-wrap">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>Product</th>
-                  <th>Unit</th>
-                  <th>Quantity</th>
-                  <th>On Homepage</th>
-                </tr>
-              </thead>
-              <tbody id="sales-admin-body"></tbody>
-            </table>
+          <div id="sales-admin-form" hidden>
+            <label for="sales-amount-input" class="sales-help">Total Sales Amount</label>
+            <div class="sales-admin-row">
+              <span>$</span>
+              <input type="number" id="sales-amount-input" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <p class="sales-current">Currently shown on homepage: <strong id="sales-current-value">-</strong></p>
+            <div class="form-actions">
+              <button type="button" id="sales-save-btn" class="btn btn-green">Save</button>
+            </div>
+            <p id="sales-save-status" class="form-status" aria-live="polite"></p>
           </div>
-          <div class="form-actions">
-            <button type="button" id="sales-save-btn" class="btn btn-green">Save Changes</button>
-          </div>
-          <p id="sales-save-status" class="form-status" aria-live="polite"></p>
         </div>
       </section>
     </main>

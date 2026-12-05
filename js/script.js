@@ -403,60 +403,51 @@ document.addEventListener("DOMContentLoaded", () => {
   initAdmin();
 });
 
-// ====== Total Sales chart (homepage) ======
+// ====== Total Sales (homepage) ======
+function formatDollars(value) {
+  return "$" + Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 function salesCountUp(el, target, duration) {
-  const isInt = Number.isInteger(target);
-  const fmt = (v) => v.toLocaleString("en-US", { maximumFractionDigits: 2 });
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    el.textContent = fmt(target);
+    el.textContent = formatDollars(target);
     return;
   }
   const start = performance.now();
   function step(now) {
     const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);                 // ease-out
-    const value = target * eased;
-    el.textContent = fmt(isInt ? Math.round(value) : value);
+    const eased = 1 - Math.pow(1 - t, 3);            // ease-out
+    el.textContent = formatDollars(target * eased);
     if (t < 1) requestAnimationFrame(step);
-    else el.textContent = fmt(target);
+    else el.textContent = formatDollars(target);
   }
   requestAnimationFrame(step);
 }
 
 async function initTotalSales() {
   const section = $("total-sales-section");
-  if (!section || !sb) return;                            // not the homepage, or Supabase not configured
+  if (!section || !sb) return;                       // not the homepage, or Supabase not configured
 
-  const { data, error } = await sb.from("sales_statistics").select("product_name, quantity");
-  if (error || !data) { console.error(error); return; }
+  const { data, error } = await sb.from("total_sales").select("amount").eq("id", 1).maybeSingle();
+  if (error || !data) { if (error) console.error(error); return; }
 
-  const quantities = {};
-  data.forEach((r) => { quantities[r.product_name] = Number(r.quantity); });
+  const amount = Number(data.amount);
+  if (!(amount > 0)) return;                         // 0 = keep the whole section hidden
 
-  let visibleCount = 0;
-  section.querySelectorAll(".sales-card").forEach((card) => {
-    const qty = quantities[card.dataset.product];
-    if (qty > 0) {
-      card.querySelector(".sales-count").dataset.target = qty;
-      card.hidden = false;
-      visibleCount++;
-    }
-  });
-  if (visibleCount === 0) return;                         // all zero: keep the whole section hidden
+  const el = $("sales-amount");
+  el.dataset.target = amount;
   section.hidden = false;
 
   let started = false;
   function startCounting() {
     if (started) return;
     started = true;
-    section.querySelectorAll(".sales-card:not([hidden]) .sales-count").forEach((el) => {
-      salesCountUp(el, Number(el.dataset.target), 6000);
-    });
+    salesCountUp(el, amount, 2000);
   }
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) { startCounting(); observer.disconnect(); }
-    }, { threshold: 0.25 });
+    }, { threshold: 0.3 });
     observer.observe(section);
   } else {
     startCounting();
@@ -471,26 +462,24 @@ function initSalesAdmin() {
   const navBtn = $("sales-nav-btn");
   if (!section || !navBtn || !sb) return;
 
-  const body = $("sales-admin-body");
   const status = $("sales-admin-status");
+  const form = $("sales-admin-form");
+  const input = $("sales-amount-input");
+  const current = $("sales-current-value");
   const saveBtn = $("sales-save-btn");
   const saveStatus = $("sales-save-status");
 
   async function loadSales() {
     status.hidden = false;
     status.textContent = "Loading...";
-    const { data, error } = await sb.from("sales_statistics").select("*").order("display_order");
-    if (error) { status.textContent = "Could not load sales data: " + error.message; return; }
-    if (!data.length) { status.textContent = "No products found. Run the sales_statistics SQL first."; body.innerHTML = ""; return; }
+    form.hidden = true;
+    const { data, error } = await sb.from("total_sales").select("amount").eq("id", 1).maybeSingle();
+    if (error) { status.textContent = "Could not load total sales: " + error.message; return; }
+    const amount = data ? Number(data.amount) : 0;
+    input.value = amount;
+    current.textContent = amount > 0 ? formatDollars(amount) : "Hidden (amount is 0)";
     status.hidden = true;
-    body.innerHTML = data.map((r) => `
-      <tr>
-        <td>${esc(r.display_order)}</td>
-        <td><strong>${esc(r.product_name)}</strong></td>
-        <td>${esc(r.unit)}</td>
-        <td><input type="number" class="sales-qty-input" min="0" step="any" value="${esc(Number(r.quantity))}" data-id="${esc(r.id)}" aria-label="${esc(r.product_name)} quantity"></td>
-        <td><span class="sales-badge ${Number(r.quantity) > 0 ? "is-visible" : "is-off"}">${Number(r.quantity) > 0 ? "Visible" : "Hidden"}</span></td>
-      </tr>`).join("");
+    form.hidden = false;
   }
 
   // Show this section (the existing showSection() only knows the original three)
@@ -508,47 +497,28 @@ function initSalesAdmin() {
     b.addEventListener("click", () => { section.hidden = true; navBtn.classList.remove("active"); });
   });
 
-  // Live Visible / Hidden badge while typing
-  body.addEventListener("input", (e) => {
-    const input = e.target.closest(".sales-qty-input");
-    if (!input) return;
-    const badge = input.closest("tr").querySelector(".sales-badge");
-    const on = Number(input.value) > 0;
-    badge.textContent = on ? "Visible" : "Hidden";
-    badge.className = "sales-badge " + (on ? "is-visible" : "is-off");
-  });
-
-  // Save all quantities
   saveBtn.addEventListener("click", async () => {
-    const inputs = Array.from(body.querySelectorAll(".sales-qty-input"));
     saveStatus.className = "form-status";
     saveStatus.textContent = "";
-    if (!inputs.length) return;
-
-    const bad = inputs.find((i) => i.value === "" || !isFinite(Number(i.value)) || Number(i.value) < 0);
-    if (bad) {
-      saveStatus.textContent = "Please enter a valid quantity (0 or more) for every product.";
+    const value = Number(input.value);
+    if (input.value === "" || !isFinite(value) || value < 0) {
+      saveStatus.textContent = "Please enter a valid amount (0 or more).";
       saveStatus.classList.add("error");
       return;
     }
-
     saveBtn.disabled = true;
-    const now = new Date().toISOString();
-    const results = await Promise.all(inputs.map((i) =>
-      sb.from("sales_statistics")
-        .update({ quantity: Number(i.value), updated_at: now })
-        .eq("id", i.dataset.id)
-        .select()
-    ));
+    const { data, error } = await sb.from("total_sales")
+      .update({ amount: Math.round(value * 100) / 100, updated_at: new Date().toISOString() })
+      .eq("id", 1)
+      .select();
     saveBtn.disabled = false;
 
-    const failed = results.find((r) => r.error || !r.data || r.data.length === 0);
-    if (failed) {
-      saveStatus.textContent = "Save failed: " + (failed.error ? failed.error.message : "you do not have permission.");
+    if (error || !data || data.length === 0) {
+      saveStatus.textContent = "Save failed: " + (error ? error.message : "you do not have permission.");
       saveStatus.classList.add("error");
       return;
     }
-    saveStatus.textContent = "Saved. The homepage chart is updated.";
+    saveStatus.textContent = "Saved. The homepage is updated.";
     saveStatus.classList.add("success");
     loadSales();
   });
