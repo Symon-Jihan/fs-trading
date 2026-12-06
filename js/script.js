@@ -404,22 +404,37 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ====== Total Sales (homepage) ======
+// Admin enters the number of millions (62 = "$62 Million+")
 function formatDollars(value) {
-  return "$" + Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return "$" + Number(value).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " Million+";
 }
 
-function salesCountUp(el, target, duration) {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    el.textContent = formatDollars(target);
-    return;
+// Counter and timeline are driven by one animation, so they start and finish together
+function salesAnimate(section, target, duration) {
+  const amountEl = $("sales-amount");
+  const fill = $("sales-track-fill");
+  const years = section.querySelectorAll(".sales-year");
+  const decimals = (String(Math.round(target * 100) / 100).split(".")[1] || "").length; // no unnecessary decimals
+
+  function render(p) {                               // p: 0 to 1
+    const n = (target * p).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    amountEl.innerHTML = '$<span class="sales-num">' + n + '</span> Million+';
+    fill.style.width = (p * 100) + "%";
+    years.forEach((y, i) => y.classList.toggle("is-done", p * 100 >= (i / (years.length - 1)) * 100 - 0.001));
   }
+  function finish() {
+    render(1);
+    section.classList.add("is-complete");            // automatic hover look + glowing 2027 marker
+  }
+
+  render(0);
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finish(); return; }
   const start = performance.now();
   function step(now) {
     const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);            // ease-out
-    el.textContent = formatDollars(target * eased);
+    render(1 - Math.pow(1 - t, 3));                  // same ease-out for both
     if (t < 1) requestAnimationFrame(step);
-    else el.textContent = formatDollars(target);
+    else finish();
   }
   requestAnimationFrame(step);
 }
@@ -433,24 +448,24 @@ async function initTotalSales() {
 
   const amount = Number(data.amount);
   if (!(amount > 0)) return;                         // 0 = keep the whole section hidden
-
-  const el = $("sales-amount");
-  el.dataset.target = amount;
   section.hidden = false;
 
   let started = false;
-  function startCounting() {
+  function startAnimation() {
     if (started) return;
     started = true;
-    salesCountUp(el, amount, 6000);
+    salesAnimate(section, amount, 6000);
   }
-  if ("IntersectionObserver" in window) {
+  // Phones and small tablets: start when the timeline comes into view.
+  // Desktop: start immediately, as soon as the page has loaded.
+  const isMobile = window.matchMedia("(max-width: 860px), (pointer: coarse)").matches;
+  if (isMobile && "IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { startCounting(); observer.disconnect(); }
-    }, { threshold: 0.3 });
-    observer.observe(section);
+      if (entries.some((e) => e.isIntersecting)) { startAnimation(); observer.disconnect(); }
+    }, { threshold: 0.5 });
+    observer.observe($("sales-timeline"));
   } else {
-    startCounting();
+    startAnimation();
   }
 }
 
