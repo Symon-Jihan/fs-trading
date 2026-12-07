@@ -1754,3 +1754,164 @@ textarea {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== Request Service (strip + form) ===== */
+.service-strip {
+    background: var(--green-800);
+    color: #f3efe0;
+    font-size: .85rem;
+}
+
+.service-strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 6px 0;
+    flex-wrap: wrap;
+    text-align: center;
+}
+
+#service-request {
+    scroll-margin-top: 80px;
+}
+
+.svc-card {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+.svc-side {
+    background: linear-gradient(180deg, var(--green-800), var(--green-900));
+    color: #fff;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    justify-content: space-between;
+}
+
+.svc-logo {
+    height: 110px;
+    width: auto;
+}
+
+.svc-tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.4;
+}
+
+.svc-points {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+    font-size: .9rem;
+}
+
+.svc-points li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .2);
+}
+
+.svc-points span {
+    font-size: 1.3rem;
+}
+
+.svc-form-wrap {
+    padding: 28px 30px;
+}
+
+.svc-form-wrap h2 {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+}
+
+.svc-form label:not(.svc-option),
+.svc-options legend {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    margin: 14px 0 5px;
+    color: var(--green-800);
+}
+
+.svc-options legend small {
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.svc-options {
+    border: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.svc-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 11px 12px;
+    border: 1px solid #cfc9b2;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .92rem;
+    transition: .2s;
+}
+
+.svc-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--green-700);
+    flex-shrink: 0;
+}
+
+.svc-option:hover {
+    border-color: var(--gold);
+}
+
+.svc-option:has(input:checked) {
+    border-color: var(--green-700);
+    background: #eef5e8;
+    font-weight: 600;
+}
+
+.svc-form textarea {
+    margin-bottom: 18px;
+}
+
+.svc-form .btn {
+    margin-top: 4px;
+}
+
+@media (max-width: 860px) {
+    .svc-card {
+        grid-template-columns: 1fr;
+    }
+
+    .svc-side {
+        flex-direction: column;
+        padding: 24px 18px;
+    }
+
+    .svc-logo {
+        height: 80px;
+    }
+
+    .svc-form-wrap {
+        padding: 22px 18px;
+    }
+}

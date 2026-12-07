@@ -540,3 +540,59 @@ function initSalesAdmin() {
 }
 
 document.addEventListener("DOMContentLoaded", initSalesAdmin);
+
+// ====== Request Service form -> Supabase "inquiries" (kind = service) ======
+function initServiceForm() {
+  const form = $("service-form");
+  if (!form) return;
+  const status = $("service-status");
+  const btn = $("service-submit");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    status.className = "form-status";
+    status.textContent = "";
+
+    const fd = new FormData(form);
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const phone = String(fd.get("phone") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+    const services = fd.getAll("services");
+
+    if (!name || !email || !phone) {
+      status.textContent = "Please fill in your name, email and phone number.";
+      status.classList.add("error");
+      return;
+    }
+    if (!services.length) {
+      status.textContent = "Please select at least one service.";
+      status.classList.add("error");
+      return;
+    }
+    if (!sb) {
+      status.textContent = "The form is not available yet (Supabase is not configured).";
+      status.classList.add("error");
+      return;
+    }
+
+    const payload = { kind: "service", name, email, phone, product: services.join(", ") };
+    if (message) payload.message = message;
+
+    btn.disabled = true;
+    const { error } = await sb.from("inquiries").insert(payload);
+    btn.disabled = false;
+
+    if (error) {
+      console.error(error);
+      status.textContent = "Sorry, something went wrong. Please try again or contact us by phone.";
+      status.classList.add("error");
+    } else {
+      status.textContent = "Thank you! We have received your service request and will get in touch soon.";
+      status.classList.add("success");
+      form.reset();
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initServiceForm);

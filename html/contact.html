@@ -73,7 +73,63 @@
         </div>
       </div>
     </section>
+    <!-- REQUEST SERVICE -->
+    <section class="quote-banner" id="service-banner">
+      <div class="container">
+        <h2>How can we help your business?</h2>
+        <p>Tell us what service you need. Our team will get in touch with you.</p>
+      </div>
+    </section>
 
+    <section class="section" id="service-request">
+      <div class="container">
+        <div class="svc-card">
+          <aside class="svc-side" id="service-side">
+            <img src="../images/FS_Logo.png" alt="FS Trading logo" class="svc-logo">
+            <p class="svc-tagline">One partner across the trade &mdash; and the businesses around it.</p>
+            <ul class="svc-points">
+              <li><span>&#129309;</span> Your Business, Our Priority</li>
+              <li><span>&#127760;</span> Global Trade Expertise</li>
+              <li><span>&#128200;</span> Complete Solutions</li>
+            </ul>
+          </aside>
+
+          <div class="svc-form-wrap">
+            <h2>Request a Service</h2>
+            <form id="service-form" class="svc-form" novalidate>
+              <label for="service-name">Full Name *</label>
+              <input type="text" id="service-name" name="name" placeholder="Enter your name" required maxlength="200">
+
+              <label for="service-email">Email Address *</label>
+              <input type="email" id="service-email" name="email" placeholder="Enter your email" required
+                maxlength="200">
+
+              <label for="service-phone">Phone Number / WhatsApp *</label>
+              <input type="tel" id="service-phone" name="phone" placeholder="Enter your contact number" required
+                maxlength="50">
+
+              <fieldset class="svc-options" id="service-options">
+                <legend>Select Service(s) * <small>(choose one or more)</small></legend>
+                <label class="svc-option"><input type="checkbox" name="services"
+                    value="Commodity & Product Sourcing"><span>Commodity &amp; Product Sourcing</span></label>
+                <label class="svc-option"><input type="checkbox" name="services"
+                    value="Turnkey Business Solutions"><span>Turnkey Business Solutions</span></label>
+                <label class="svc-option"><input type="checkbox" name="services"
+                    value="Consultancy Services"><span>Consultancy Services</span></label>
+              </fieldset>
+
+              <label for="service-message">Describe Your Requirements</label>
+              <textarea id="service-message" name="message" rows="4" placeholder="Tell us about the service you need..."
+                maxlength="3000"></textarea>
+
+              <button type="submit" class="btn btn-gold btn-block" id="service-submit">Submit Service Request
+                &rarr;</button>
+              <p class="form-status" id="service-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
     <!-- QUOTATION -->
     <section class="quote-banner" id="quotation-banner">
       <div class="container">
