@@ -1915,3 +1915,10 @@ textarea {
         padding: 22px 18px;
     }
 }
+
+/* ===== Business info: footer social links ===== */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}

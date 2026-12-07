@@ -43,6 +43,7 @@
         <button type="button" class="admin-nav-btn" data-section="news">News &amp; Announcements</button>
         <button type="button" class="admin-nav-btn" data-section="inquiries">Inquiries</button>
         <button type="button" class="admin-nav-btn" id="sales-nav-btn">Total Sales</button>
+        <button type="button" class="admin-nav-btn" id="contact-nav-btn">Contact Info</button>
         <a href="../index.html" class="admin-nav-link">View Website</a>
         <button type="button" id="admin-logout-btn" class="admin-nav-btn">Logout</button>
       </nav>
@@ -172,6 +173,49 @@
             </div>
             <p id="sales-save-status" class="form-status" aria-live="polite"></p>
           </div>
+        </div>
+      </section>
+      <!-- CONTACT & BUSINESS INFO -->
+      <section id="section-contact" class="admin-section" hidden>
+        <div class="panel">
+          <h2>Contact &amp; Business Information</h2>
+          <p class="sales-help">These details appear in the website footer, the Contact page, and on the WhatsApp
+            button.
+            Leave Facebook or LinkedIn empty to hide that link.</p>
+          <p id="contact-admin-status" class="status-text">Loading...</p>
+          <form id="contact-admin-form" class="news-form" hidden>
+            <label for="biz-phone">Phone Number *</label>
+            <input type="text" id="biz-phone" maxlength="50" placeholder="+880 1711 000000">
+
+            <label for="biz-whatsapp">WhatsApp Number * (with country code)</label>
+            <input type="text" id="biz-whatsapp" maxlength="50" placeholder="+880 1711 000000">
+
+            <label for="biz-email">Email Address *</label>
+            <input type="email" id="biz-email" maxlength="200" placeholder="info@fstrading.com">
+
+            <label for="biz-address">Business Address *</label>
+            <textarea id="biz-address" rows="3" maxlength="500"></textarea>
+
+            <label for="biz-lat">Map Latitude (optional)</label>
+            <input type="text" id="biz-lat" placeholder="e.g. 23.810331">
+
+            <label for="biz-lng">Map Longitude (optional)</label>
+            <input type="text" id="biz-lng" placeholder="e.g. 90.412521">
+            <p class="sales-help">In Google Maps, right-click your location and click the coordinates to copy them. If
+              left
+              empty, the map uses the address.</p>
+
+            <label for="biz-facebook">Facebook Page URL (optional)</label>
+            <input type="text" id="biz-facebook" maxlength="300" placeholder="https://facebook.com/...">
+
+            <label for="biz-linkedin">LinkedIn URL (optional)</label>
+            <input type="text" id="biz-linkedin" maxlength="300" placeholder="https://linkedin.com/company/...">
+
+            <div class="form-actions">
+              <button type="submit" id="contact-save-btn" class="btn btn-green">Save</button>
+            </div>
+            <p id="contact-save-status" class="form-status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>

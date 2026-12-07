@@ -596,3 +596,135 @@ function initServiceForm() {
 }
 
 document.addEventListener("DOMContentLoaded", initServiceForm);
+
+// ====== Business / contact info (all pages) ======
+function applyBusinessInfo(info) {
+  document.querySelectorAll("[data-biz]").forEach((el) => {
+    const v = info[el.dataset.biz];
+    if (v) el.textContent = v;
+  });
+  document.querySelectorAll("[data-biz-href]").forEach((el) => {
+    const key = el.dataset.bizHref;
+    const v = info[key];
+    let href = "";
+    if (v) {
+      if (key === "phone") href = "tel:" + String(v).replace(/[^\d+]/g, "");
+      else if (key === "whatsapp") href = "https://wa.me/" + String(v).replace(/\D/g, "");
+      else if (key === "email") href = "mailto:" + v;
+      else href = v;
+    }
+    if (href) { el.href = href; el.hidden = false; }
+    else if (key === "facebook" || key === "linkedin") el.hidden = true;
+  });
+  const wa = $("whatsapp-float");
+  if (wa && info.whatsapp) wa.href = "https://wa.me/" + String(info.whatsapp).replace(/\D/g, "");
+  const map = $("contact-map");
+  if (map) {
+    const q = (info.map_latitude != null && info.map_longitude != null)
+      ? info.map_latitude + "," + info.map_longitude
+      : info.address;
+    if (q) map.src = "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+  }
+}
+
+async function initBusinessInfo() {
+  if (!sb || $("admin-page")) return;
+  const { data, error } = await sb.from("business_info").select("*").eq("id", 1).maybeSingle();
+  if (error || !data) { if (error) console.error(error); return; }
+  applyBusinessInfo({
+    phone: data.phone, whatsapp: data.whatsapp, email: data.email, address: data.address,
+    map_latitude: data.map_latitude, map_longitude: data.map_longitude,
+    facebook: data.facebook_url, linkedin: data.linkedin_url
+  });
+}
+document.addEventListener("DOMContentLoaded", initBusinessInfo);
+
+// ====== Contact Info management (admin) ======
+function initContactAdmin() {
+  const section = $("section-contact");
+  const navBtn = $("contact-nav-btn");
+  if (!section || !navBtn || !sb) return;
+
+  const status = $("contact-admin-status");
+  const form = $("contact-admin-form");
+  const saveBtn = $("contact-save-btn");
+  const saveStatus = $("contact-save-status");
+  const f = {
+    phone: $("biz-phone"), whatsapp: $("biz-whatsapp"), email: $("biz-email"), address: $("biz-address"),
+    lat: $("biz-lat"), lng: $("biz-lng"), facebook: $("biz-facebook"), linkedin: $("biz-linkedin")
+  };
+
+  async function loadContact() {
+    status.hidden = false;
+    status.textContent = "Loading...";
+    form.hidden = true;
+    const { data, error } = await sb.from("business_info").select("*").eq("id", 1).maybeSingle();
+    if (error) { status.textContent = "Could not load contact info: " + error.message; return; }
+    const d = data || {};
+    f.phone.value = d.phone || "";
+    f.whatsapp.value = d.whatsapp || "";
+    f.email.value = d.email || "";
+    f.address.value = d.address || "";
+    f.lat.value = d.map_latitude ?? "";
+    f.lng.value = d.map_longitude ?? "";
+    f.facebook.value = d.facebook_url || "";
+    f.linkedin.value = d.linkedin_url || "";
+    status.hidden = true;
+    form.hidden = false;
+  }
+
+  navBtn.addEventListener("click", () => {
+    ["dashboard", "news", "inquiries", "sales"].forEach((s) => { const el = $("section-" + s); if (el) el.hidden = true; });
+    section.hidden = false;
+    document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.toggle("active", b === navBtn));
+    $("admin-section-title").textContent = "Contact & Business Info";
+    saveStatus.textContent = "";
+    loadContact();
+  });
+
+  // Hide this section when any other menu item is clicked
+  document.querySelectorAll(".admin-nav-btn:not(#contact-nav-btn)").forEach((b) => {
+    b.addEventListener("click", () => { section.hidden = true; });
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    saveStatus.className = "form-status";
+    saveStatus.textContent = "";
+    const fail = (msg) => { saveStatus.textContent = msg; saveStatus.classList.add("error"); };
+
+    const phone = f.phone.value.trim(), whatsapp = f.whatsapp.value.trim();
+    const email = f.email.value.trim(), address = f.address.value.trim();
+    if (!phone || !whatsapp || !email || !address) return fail("Phone, WhatsApp, email and address are required.");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return fail("Please enter a valid email address.");
+
+    const latTxt = f.lat.value.trim(), lngTxt = f.lng.value.trim();
+    let lat = null, lng = null;
+    if (latTxt || lngTxt) {
+      lat = Number(latTxt); lng = Number(lngTxt);
+      if (!latTxt || !lngTxt || !isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+        return fail("Enter both latitude and longitude as valid numbers, or leave both empty.");
+      }
+    }
+    const social = (v) => v.trim();
+    for (const url of [social(f.facebook.value), social(f.linkedin.value)]) {
+      if (url && !/^https?:\/\//i.test(url)) return fail("Social links must start with http:// or https://");
+    }
+
+    saveBtn.disabled = true;
+    const { data, error } = await sb.from("business_info").upsert({
+      id: 1, phone, whatsapp, email, address,
+      map_latitude: lat, map_longitude: lng,
+      facebook_url: social(f.facebook.value), linkedin_url: social(f.linkedin.value),
+      updated_at: new Date().toISOString()
+    }).select();
+    saveBtn.disabled = false;
+
+    if (error || !data || data.length === 0) {
+      return fail("Save failed: " + (error ? error.message : "you do not have permission."));
+    }
+    saveStatus.textContent = "Saved. The website is updated.";
+    saveStatus.classList.add("success");
+  });
+}
+document.addEventListener("DOMContentLoaded", initContactAdmin);
